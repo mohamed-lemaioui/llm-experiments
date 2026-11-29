@@ -11,6 +11,7 @@ A collection of hands-on experiments with language models, focusing on local inf
 | [French conversational text generation](french-text-generation/) | Luth-LFM2-350M | French inference, factual hallucination and token limits |
 | [Masked token prediction](fill-mask/) | BERT base cased | Contextual token prediction and top-k scores |
 | [Part-of-speech tagging](part-of-speech/) | MobileBERT | Token-level grammatical classification and high-confidence errors |
+| [Contextual question answering](contextual-question-answering/) | Luth-LFM2-350M | Transformers v5 migration and context-based generative answers |
 
 Each experiment includes its own source code, documentation and dependency versions. See the individual README files for the experimental protocol, local setup and limitations.
 
