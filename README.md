@@ -1,26 +1,26 @@
-# Zero-shot classification — influence de l’orthographe
+# Zero-shot classification — spelling sensitivity
 
-Expérimentation locale sous Fedora avec Python, Hugging Face Transformers et le modèle [facebook/bart-large-mnli](https://huggingface.co/facebook/bart-large-mnli).
+A local experiment on Fedora using Python, Hugging Face Transformers, and the [facebook/bart-large-mnli](https://huggingface.co/facebook/bart-large-mnli) model.
 
-## Protocole
+## Experimental protocol
 
-Classer la phrase `This man likes Linux.` parmi trois catégories sans réentraîner le modèle. Les catégories `war` et `love` restent identiques ; seule l’orthographe de la troisième catégorie varie.
+Classify the sentence `This man likes Linux.` into one of three candidate categories without retraining the model. The labels `war` and `love` remain unchanged; only the spelling of the third label varies.
 
-Le script original utilise le modèle par défaut du pipeline `zero-shot-classification`. Lors des essais, Transformers a sélectionné `facebook/bart-large-mnli` (révision affichée : `d7645e1`).
+The original script uses the default model for the `zero-shot-classification` pipeline. During the experiment, Transformers selected `facebook/bart-large-mnli` (displayed revision: `d7645e1`).
 
-## Résultats observés
+## Observed results
 
-| Catégorie testée | Score de cette catégorie | love | war |
+| Tested label | Label score | love | war |
 | --- | ---: | ---: | ---: |
-| softwear | 54,06 % | 33,39 % | 12,55 % |
-| softwar | 83,10 % | 12,28 % | 4,62 % |
-| software | 98,66 % | 0,97 % | 0,37 % |
+| softwear | 54.06% | 33.39% | 12.55% |
+| softwar | 83.10% | 12.28% | 4.62% |
+| software | 98.66% | 0.97% | 0.37% |
 
-La catégorie testée arrive en tête dans les trois cas. Son score augmente de 44,60 points de pourcentage entre la première et la dernière variante.
+The tested label ranks first in all three cases. Its score increases by 44.60 percentage points between the first and last spelling variants.
 
-Ces scores sont relatifs aux catégories proposées (classification exclusive par défaut), et non des mesures d’exactitude. Il s’agit d’un test exploratoire sur une seule phrase et un seul modèle ; aucune généralisation à d’autres modèles n’est établie.
+These scores are normalized across the candidate labels (single-label classification by default), not measures of accuracy. This is an exploratory test using a single sentence and a single model; the findings cannot be generalized to other models on this evidence alone.
 
-## Reproduction
+## Reproducing the experiment
 
 ```bash
 python3 -m venv .venv
@@ -29,6 +29,6 @@ python -m pip install -r requirements.txt
 python exercice_02.py
 ```
 
-Modifier la catégorie `softwear` dans le script en `softwar`, puis en `software`, et relancer après chaque changement. Le modèle est téléchargé au premier lancement et exécuté localement.
+Change the label `softwear` in the script to `softwar`, then to `software`, and run the script after each change. The model is downloaded on the first run and inference takes place locally.
 
-Les versions des dépendances ont été relevées dans l’environnement local. Pour une reproduction plus stable, spécifier explicitement le modèle et sa révision dans le pipeline ; la sélection par défaut peut évoluer.
+The dependency versions were recorded from the local environment. For more reliable reproduction, explicitly specify the model and its revision in the pipeline, as the default model selection may change.
