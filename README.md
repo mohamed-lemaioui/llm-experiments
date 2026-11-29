@@ -13,6 +13,7 @@ A collection of hands-on experiments with language models, focusing on local inf
 | [Part-of-speech tagging](part-of-speech/) | MobileBERT | Token-level grammatical classification and high-confidence errors |
 | [Contextual question answering](contextual-question-answering/) | Luth-LFM2-350M | Transformers v5 migration and context-based generative answers |
 | [Text summarization](summarization/) | Luth-LFM2-350M | Summary fidelity and instruction-following limitations |
+| [Machine translation](translation/) | MarianMT (OPUS-MT) | Direct inference, CPU/GPU device placement and Arabic RTL rendering |
 
 Each experiment includes its own source code, documentation and dependency versions. See the individual README files for the experimental protocol, local setup and limitations.
 
